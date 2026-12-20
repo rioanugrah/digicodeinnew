@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-4">
             <!-- Brand Logo -->
-            <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+            <a href="{{ route('frontend.index') }}" class="flex items-center gap-2.5 shrink-0">
                 <div
                     class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-brand-600/20">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -17,7 +17,7 @@
 
             <!-- Desktop Navigation Links -->
             <nav class="hidden md:flex items-center gap-1">
-                <a href="#beranda"
+                <a href="{{ route('frontend.index') }}"
                     class="px-3.5 py-2 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30">
                     Beranda
                 </a>
@@ -72,13 +72,9 @@
 
                 <!-- Auth Buttons (Desktop) -->
                 <div class="hidden sm:flex items-center gap-2">
-                    <button onclick="openAuthModal('Masuk')"
+                    <button onclick="window.location.href='{{ route('login') }}'"
                         class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        Masuk
-                    </button>
-                    <button onclick="openAuthModal('Daftar')"
-                        class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm shadow-brand-600/25 transition-all">
-                        Daftar
+                        Login / Register
                     </button>
                 </div>
 

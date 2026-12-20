@@ -1,444 +1,149 @@
-<!-- Color Top line -->
-{{-- <div class="color-line"></div> --}}
+<header
+    class="sticky top-0 z-30 h-[72px] bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 
-<!-- Topbar Start -->
-<header class="app-topbar">
-    <div class="page-container topbar-menu">
-        <div class="d-flex align-items-center gap-2">
-
-            <!-- Brand Logo -->
-            <a href="{{ route('admin.home') }}" class="logo">
-                <span class="logo-light">
-                    <span class="logo-lg"><img src="{{ asset('/') }}logo/LogoDigiCodein.png" alt="logo"></span>
-                    <span class="logo-sm"><img src="{{ asset('/') }}logo/LogoDigiCodein.png" alt="small logo"></span>
-                </span>
-
-                <span class="logo-dark">
-                    <span class="logo-lg"><img src="{{ asset('/') }}logo/LogoDigiCodein.png" alt="dark logo"></span>
-                    <span class="logo-sm"><img src="{{ asset('/') }}logo/LogoDigiCodein.png" alt="small logo"></span>
-                </span>
-            </a>
-
-            <!-- Sidebar Menu Toggle Button -->
-            <button class="sidenav-toggle-button px-2">
-                <i class="ri-menu-5-line fs-24"></i>
+        <!-- Left: Mobile Toggle + Search -->
+        <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="sidebar-toggle" class="lg:hidden icon-btn shrink-0" aria-label="Buka menu">
+                <i class="ri-menu-2-line text-xl"></i>
             </button>
 
-            <!-- Horizontal Menu Toggle Button -->
-            <button class="topnav-toggle-button px-2" data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
-                <i class="ri-menu-5-line fs-24"></i>
+            <button type="button" data-open-search
+                class="hidden md:flex items-center gap-3 w-72 xl:w-80 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-slate-400 text-sm hover:border-brand-500/50 transition">
+                <i class="ri-search-2-line text-base text-slate-400"></i>
+                <span class="flex-1 text-left">Cari transaksi, produk, user...</span>
+                <kbd
+                    class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-700">⌘K</kbd>
             </button>
-
-            <!-- Topbar Page Title -->
-            <div class="topbar-item d-none d-md-flex">
-                <?php if (isset($title)): ?>
-                <div>
-                    <h4 class="page-title fs-18 fw-bold mb-0"><?= $title ?></h4>
-                    <ol class="breadcrumb m-0 mt-1 py-0">
-                        <li class="breadcrumb-item"><a href="javascript: void(0);">Highdmin</a></li>
-                        <li class="breadcrumb-item active"><?= $subtitle ?></li>
-                    </ol>
-                </div>
-                <?php endif ?>
-            </div>
         </div>
 
-        <div class="d-flex align-items-center gap-2">
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-open-search class="md:hidden icon-btn" aria-label="Cari">
+                <i class="ri-search-2-line text-xl"></i>
+            </button>
 
-            <!-- Search for small devices -->
-            <div class="topbar-item d-flex d-xl-none">
-                <button class="topbar-link" data-bs-toggle="modal" data-bs-target="#searchModal" type="button">
-                    <i class="ri-search-line fs-22"></i>
+            <!-- Notifications -->
+            <div class="relative" data-dropdown>
+                <button type="button" data-dropdown-toggle class="icon-btn" aria-label="Notifikasi">
+                    <i class="ri-notification-3-line text-xl"></i>
+                    <span id="noti-badge"
+                        class="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900"></span>
                 </button>
-            </div>
-
-            <!-- Button Trigger Search Modal -->
-            <div class="topbar-search d-none d-xl-flex gap-2 me-2 align-items-center" data-bs-toggle="modal"
-                data-bs-target="#searchModal" type="button">
-                <i class="ri-search-line fs-18"></i>
-                <span class="me-2">Search something..</span>
-            </div>
-
-            <!-- Language Dropdown -->
-            <div class="topbar-item">
-                <div class="dropdown">
-                    <button class="topbar-link" data-bs-toggle="dropdown" data-bs-offset="0,32" type="button"
-                        aria-haspopup="false" aria-expanded="false">
-                        <img src="{{ asset('/') }}assets/images/flags/us.svg" alt="user-image" class="w-100 rounded" height="18"
-                            id="selected-language-image">
-                    </button>
-
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item" data-translator-lang="en">
-                            <img src="{{ asset('/') }}assets/images/flags/us.svg" alt="user-image" class="me-1 rounded" height="18"
-                                data-translator-image> <span class="align-middle">English</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item" data-translator-lang="hi">
-                            <img src="{{ asset('/') }}assets/images/flags/in.svg" alt="user-image" class="me-1 rounded" height="18"
-                                data-translator-image> <span class="align-middle">Hindi</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <img src="{{ asset('/') }}assets/images/flags/de.svg" alt="user-image" class="me-1 rounded" height="18">
-                            <span class="align-middle">German</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <img src="{{ asset('/') }}assets/images/flags/it.svg" alt="user-image" class="me-1 rounded" height="18">
-                            <span class="align-middle">Italian</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <img src="{{ asset('/') }}assets/images/flags/es.svg" alt="user-image" class="me-1 rounded" height="18">
-                            <span class="align-middle">Spanish</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <img src="{{ asset('/') }}assets/images/flags/ru.svg" alt="user-image" class="me-1 rounded"
-                                height="18">
-                            <span class="align-middle">Russian</span>
-                        </a>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Notification Dropdown -->
-            <div class="topbar-item">
-                <div class="dropdown">
-                    <button class="topbar-link dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown"
-                        data-bs-offset="0,25" type="button" data-bs-auto-close="outside" aria-haspopup="false"
-                        aria-expanded="false">
-                        <i class="ri-notification-snooze-line animate-ring fs-22"></i>
-                        <span class="noti-icon-badge"></span>
-                    </button>
-
-                    <div class="dropdown-menu p-0 dropdown-menu-end dropdown-menu-lg" style="min-height: 300px;">
-                        <div class="p-2 border-bottom position-relative border-dashed">
-                            <div class="row align-items-center">
-                                <div class="col">
-                                    <h6 class="m-0 fs-16 fw-semibold"> Notifications</h6>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="dropdown">
-                                        <a href="#" class="dropdown-toggle drop-arrow-none link-dark"
-                                            data-bs-toggle="dropdown" data-bs-offset="0,15" aria-expanded="false">
-                                            <i class="ri-settings-2-line fs-22 align-middle"></i>
-                                        </a>
-                                        <div class="dropdown-menu dropdown-menu-end">
-                                            <!-- item-->
-                                            <a href="javascript:void(0);" class="dropdown-item">Mark as
-                                                Read</a>
-                                            <!-- item-->
-                                            <a href="javascript:void(0);" class="dropdown-item">Delete All</a>
-                                            <!-- item-->
-                                            <a href="javascript:void(0);" class="dropdown-item">Do not
-                                                Disturb</a>
-                                            <!-- item-->
-                                            <a href="javascript:void(0);" class="dropdown-item">Other
-                                                Settings</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div data-dropdown-menu class="dropdown-panel w-80 sm:w-96">
+                    <div
+                        class="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <h6 class="text-sm font-bold">Notifikasi</h6>
+                            <span id="noti-count"
+                                class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-600/20 dark:text-blue-300">3</span>
                         </div>
-
-                        <div class="position-relative rounded-0" style="max-height: 300px;" data-simplebar>
-                            <!-- item-->
-                            <div class="dropdown-item notification-item py-2 text-wrap active" id="notification-1">
-                                <span class="d-flex align-items-center">
-                                    <span class="me-3 position-relative flex-shrink-0">
-                                        <img src="{{ asset('/') }}assets/images/users/avatar-2.jpg" class="avatar-lg rounded-circle"
-                                            alt="" />
-                                    </span>
-                                    <span class="flex-grow-1 text-muted">
-                                        <span class="fw-medium text-body">Glady Haid</span> commented on <span
-                                            class="fw-medium text-body">Highdmin admin status</span>
-                                        <br />
-                                        <span class="fs-12">25m ago</span>
-                                    </span>
-                                    <span class="notification-item-close">
-                                        <button type="button"
-                                            class="btn btn-ghost-danger rounded-circle btn-sm btn-icon"
-                                            data-dismissible="#notification-1">
-                                            <i class="ri-close-line fs-16"></i>
-                                        </button>
-                                    </span>
-                                </span>
-                            </div>
-
-                            <!-- item-->
-                            <div class="dropdown-item notification-item py-2 text-wrap" id="notification-2">
-                                <span class="d-flex align-items-center">
-                                    <span class="me-3 position-relative flex-shrink-0">
-                                        <img src="{{ asset('/') }}assets/images/users/avatar-4.jpg" class="avatar-lg rounded-circle"
-                                            alt="" />
-                                    </span>
-                                    <span class="flex-grow-1 text-muted">
-                                        <span class="fw-medium text-body">Tommy Berry</span> donated <span
-                                            class="text-success">$100.00</span> for <span
-                                            class="fw-medium text-body">Carbon removal program</span>
-                                        <br />
-                                        <span class="fs-12">58m ago</span>
-                                    </span>
-                                    <span class="notification-item-close">
-                                        <button type="button"
-                                            class="btn btn-ghost-danger rounded-circle btn-sm btn-icon"
-                                            data-dismissible="#notification-2">
-                                            <i class="ri-close-line fs-16"></i>
-                                        </button>
-                                    </span>
-                                </span>
-                            </div>
-
-                            <!-- item-->
-                            <div class="dropdown-item notification-item py-2 text-wrap" id="notification-3">
-                                <span class="d-flex align-items-center">
-                                    <div class="avatar-lg flex-shrink-0 me-3">
-                                        <span class="avatar-title bg-success-subtle text-success rounded-circle fs-22">
-                                            <iconify-icon icon="solar:wallet-money-bold-duotone"></iconify-icon>
-                                        </span>
-                                    </div>
-                                    <span class="flex-grow-1 text-muted">
-                                        You withdraw a <span class="fw-medium text-body">$500</span> by <span
-                                            class="fw-medium text-body">New York ATM</span>
-                                        <br />
-                                        <span class="fs-12">2h ago</span>
-                                    </span>
-                                    <span class="notification-item-close">
-                                        <button type="button"
-                                            class="btn btn-ghost-danger rounded-circle btn-sm btn-icon"
-                                            data-dismissible="#notification-3">
-                                            <i class="ri-close-line fs-16"></i>
-                                        </button>
-                                    </span>
-                                </span>
-                            </div>
-
-                            <!-- item-->
-                            <div class="dropdown-item notification-item py-2 text-wrap" id="notification-4">
-                                <span class="d-flex align-items-center">
-                                    <span class="me-3 position-relative flex-shrink-0">
-                                        <img src="{{ asset('/') }}assets/images/users/avatar-7.jpg" class="avatar-lg rounded-circle"
-                                            alt="" />
-                                    </span>
-                                    <span class="flex-grow-1 text-muted">
-                                        <span class="fw-medium text-body">Richard Allen</span> followed you in
-                                        <span class="fw-medium text-body">Facebook</span>
-                                        <br />
-                                        <span class="fs-12">3h ago</span>
-                                    </span>
-                                    <span class="notification-item-close">
-                                        <button type="button"
-                                            class="btn btn-ghost-danger rounded-circle btn-sm btn-icon"
-                                            data-dismissible="#notification-4">
-                                            <i class="ri-close-line fs-16"></i>
-                                        </button>
-                                    </span>
-                                </span>
-                            </div>
-
-                            <!-- item-->
-                            <div class="dropdown-item notification-item py-2 text-wrap" id="notification-5">
-                                <span class="d-flex align-items-center">
-                                    <span class="me-3 position-relative flex-shrink-0">
-                                        <img src="{{ asset('/') }}assets/images/users/avatar-10.jpg" class="avatar-lg rounded-circle"
-                                            alt="" />
-                                    </span>
-                                    <span class="flex-grow-1 text-muted">
-                                        <span class="fw-medium text-body">Victor Collier</span> liked you
-                                        recent photo
-                                        in <span class="fw-medium text-body">Instagram</span>
-                                        <br />
-                                        <span class="fs-12">10h ago</span>
-                                    </span>
-                                    <span class="notification-item-close">
-                                        <button type="button"
-                                            class="btn btn-ghost-danger rounded-circle btn-sm btn-icon"
-                                            data-dismissible="#notification-5">
-                                            <i class="ri-close-line fs-16"></i>
-                                        </button>
-                                    </span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- All-->
-                        <a href="javascript:void(0);"
-                            class="dropdown-item position-absolute bottom-0 notification-item text-center text-reset text-decoration-underline fw-bold notify-item border-top border-light py-2">
-                            View All
-                        </a>
+                        <button type="button" id="clear-notifications"
+                            class="text-xs font-semibold text-brand-600 hover:underline">Bersihkan</button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Apps Dropdown -->
-            <div class="topbar-item d-none d-sm-flex">
-                <div class="dropdown">
-                    <button class="topbar-link dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown"
-                        data-bs-offset="0,25" type="button" aria-haspopup="false" aria-expanded="false">
-                        <i class="ri-apps-2-add-line fs-22"></i>
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-lg p-0">
-                        <div class="p-2">
-                            <div class="row g-0">
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/slack.svg" alt="slack">
-                                        <span>Slack</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/gitlab.svg" alt="Github">
-                                        <span>Gitlab</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/dribbble.svg" alt="dribbble">
-                                        <span>Dribbble</span>
-                                    </a>
-                                </div>
+                    <div id="notification-list"
+                        class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-80 overflow-y-auto">
+                        <div class="flex items-start gap-3 px-4 py-3.5 hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+                            data-notif-item>
+                            <img src="{{ asset('assets/images/users/avatar-2.jpg') }}"
+                                alt="" class="h-10 w-10 rounded-full object-cover shrink-0">
+                            <div class="flex-1 min-w-0 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p><span class="font-semibold text-slate-900 dark:text-white">Glady
+                                        Haid</span> mengomentari status admin</p>
+                                <span class="text-[11px] text-slate-400">25 menit lalu</span>
                             </div>
-
-                            <div class="row g-0">
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/bitbucket.svg" alt="bitbucket">
-                                        <span>Bitbucket</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/dropbox.svg" alt="dropbox">
-                                        <span>Dropbox</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/google-cloud.svg" alt="G Suite">
-                                        <span>G Cloud</span>
-                                    </a>
-                                </div>
-                            </div> <!-- end row-->
-
-                            <div class="row g-0">
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/aws.svg" alt="bitbucket">
-                                        <span>AWS</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/digital-ocean.svg" alt="dropbox">
-                                        <span>Server</span>
-                                    </a>
-                                </div>
-                                <div class="col">
-                                    <a class="dropdown-icon-item" href="#">
-                                        <img src="{{ asset('/') }}assets/images/brands/bootstrap.svg" alt="G Suite">
-                                        <span>Bootstrap</span>
-                                    </a>
-                                </div>
-                            </div> <!-- end row-->
+                            <button type="button" data-dismiss-notif
+                                class="text-slate-400 hover:text-rose-500 p-1 rounded-lg" aria-label="Tutup">
+                                <i class="ri-close-line text-base"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-start gap-3 px-4 py-3.5 hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+                            data-notif-item>
+                            <img src="{{ asset('assets/images/users/avatar-4.jpg') }}"
+                                alt="" class="h-10 w-10 rounded-full object-cover shrink-0">
+                            <div class="flex-1 min-w-0 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p><span class="font-semibold text-slate-900 dark:text-white">Tommy
+                                        Berry</span> mengirim donasi <span
+                                        class="text-emerald-600 font-semibold">$100.00</span></p>
+                                <span class="text-[11px] text-slate-400">58 menit lalu</span>
+                            </div>
+                            <button type="button" data-dismiss-notif
+                                class="text-slate-400 hover:text-rose-500 p-1 rounded-lg" aria-label="Tutup">
+                                <i class="ri-close-line text-base"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-start gap-3 px-4 py-3.5 hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+                            data-notif-item>
+                            <span
+                                class="h-10 w-10 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 inline-flex items-center justify-center shrink-0 text-xl">
+                                <iconify-icon icon="solar:wallet-money-bold-duotone"></iconify-icon>
+                            </span>
+                            <div class="flex-1 min-w-0 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                <p>Penarikan saldo <span
+                                        class="font-semibold text-slate-900 dark:text-white">$500</span>
+                                    berhasil</p>
+                                <span class="text-[11px] text-slate-400">2 jam lalu</span>
+                            </div>
+                            <button type="button" data-dismiss-notif
+                                class="text-slate-400 hover:text-rose-500 p-1 rounded-lg" aria-label="Tutup">
+                                <i class="ri-close-line text-base"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Button Trigger Customizer Offcanvas -->
-            <div class="topbar-item d-none d-sm-flex">
-                <button class="topbar-link" data-bs-toggle="offcanvas" data-bs-target="#theme-settings-offcanvas"
-                    type="button">
-                    <i class="ri-settings-4-line fs-22"></i>
-                </button>
-            </div>
+            <!-- Theme Toggle -->
+            <button type="button" id="theme-toggle" class="icon-btn" aria-label="Ganti Tema">
+                <i id="theme-icon" class="ri-moon-line text-xl"></i>
+            </button>
 
-            <!-- Light/Dark Mode Button -->
-            <div class="topbar-item d-none d-sm-flex">
-                <button class="topbar-link" id="light-dark-mode" type="button">
-                    <i class="ri-moon-line fs-22"></i>
-                </button>
-            </div>
+            <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1 hidden sm:block"></div>
 
-            <!-- User Dropdown -->
-            <div class="topbar-item nav-user">
-                <div class="dropdown">
-                    <a class="topbar-link dropdown-toggle drop-arrow-none px-2" data-bs-toggle="dropdown"
-                        data-bs-offset="0,25" type="button" aria-haspopup="false" aria-expanded="false">
-                        <img src="{{ asset('/') }}assets/images/users/avatar-1.jpg" width="32"
-                            class="rounded-circle me-lg-2 d-flex" alt="user-image">
-                        <span class="d-lg-flex flex-column gap-1 d-none">
-                            <h5 class="my-0">{{ auth()->user()->name }}</h5>
-                        </span>
-                        <i class="ri-arrow-down-s-line d-none d-lg-block align-middle ms-2"></i>
+            <!-- Direct Logout Button on Header -->
+            <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                class="hidden">
+                @csrf
+            </form>
+            <button type="button" onclick="document.getElementById('logout-form').submit()" title="Keluar"
+                aria-label="Keluar"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-400 dark:hover:bg-rose-950 transition">
+                <i class="ri-logout-box-r-line text-base"></i>
+                <span class="hidden sm:inline">Keluar</span>
+            </button>
+
+            <!-- User Menu -->
+            <div class="relative" data-dropdown>
+                <button type="button" data-dropdown-toggle
+                    class="flex items-center gap-2.5 pl-1 pr-2.5 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <img src="{{ asset('assets/images/users/avatar-1.jpg') }}"
+                        alt="Administrator" class="h-8 w-8 rounded-full object-cover ring-2 ring-brand-600/20">
+                    <div class="hidden lg:block text-left leading-tight">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">{{ auth()->user()->name }}</p>
+                        <p class="text-[11px] text-slate-400">{{ auth()->user()->email }}</p>
+                    </div>
+                    <i class="ri-arrow-down-s-line hidden lg:block text-slate-400"></i>
+                </button>
+                <div data-dropdown-menu class="dropdown-panel w-56 p-1.5">
+                    <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 mb-1">
+                        <p class="text-[11px] font-semibold text-slate-400">Saldo Wallet</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">$89.25k</p>
+                    </div>
+                    <a href="javascript:void(0);"
+                        class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="ri-account-circle-line text-slate-400"></i> Profil Saya
                     </a>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <!-- item-->
-                        <div class="dropdown-header noti-title">
-                            <h6 class="text-overflow m-0">Welcome !</h6>
-                        </div>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <i class="ri-account-circle-line me-1 fs-16 align-middle"></i>
-                            <span class="align-middle">My Account</span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <i class="ri-wallet-3-line me-1 fs-16 align-middle"></i>
-                            <span class="align-middle">Wallet : <span class="fw-semibold">$89.25k</span></span>
-                        </a>
-
-                        <!-- item-->
-                        <a href="javascript:void(0);" class="dropdown-item">
-                            <i class="ri-settings-2-line me-1 fs-16 align-middle"></i>
-                            <span class="align-middle">Settings</span>
-                        </a>
-
-                        <div class="dropdown-divider"></div>
-
-                        <!-- item-->
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                        <a href="javascript:void(0);" class="dropdown-item active fw-semibold text-danger" onclick="event.preventDefault();document.getElementById('logout-form').submit();">
-                            <i class="ri-logout-box-line me-1 fs-16 align-middle"></i>
-                            <span class="align-middle">Sign Out</span>
-                        </a>
-                    </div>
+                    <a href="javascript:void(0);"
+                        class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="ri-settings-3-line text-slate-400"></i> Pengaturan
+                    </a>
+                    <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+                    <button type="button" onclick="document.getElementById('logout-form').submit()"
+                        class="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">
+                        <i class="ri-logout-box-r-line"></i> Keluar
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 </header>
-<!-- Topbar End -->
-
-<!-- Search Modal -->
-<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-transparent">
-            <form>
-                <div class="card mb-1">
-                    <div class="px-3 py-2 d-flex flex-row align-items-center" id="top-search">
-                        <i class="ri-search-line fs-22"></i>
-                        <input type="search" class="form-control border-0" id="search-modal-input"
-                            placeholder="Search for actions, people,">
-                        <button type="submit" class="btn p-0" data-bs-dismiss="modal"
-                            aria-label="Close">[esc]</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>

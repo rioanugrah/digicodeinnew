@@ -25,70 +25,60 @@ class TransactionsController extends Controller
 
     public function payment_index(Request $request)
     {
-        if ($request->ajax()) {
-            // $data = $this->payment->get();
-            $data = Cache::remember('product_category', 60, function(){
+        if ($request->ajax() || $request->wantsJson()) {
+            $payments = Cache::remember('payments_index', 60, function () {
                 return $this->payment->get();
             });
-            return DataTables::of($data)
-                            ->addIndexColumn()
-                            ->addColumn('tanggal_pembayaran', function($row){
-                                if (empty($row->payment_date)) {
-                                    return '-';
-                                }else{
-                                    return Carbon::create($row->payment_date)->format('d-m-Y H:i:s');
-                                }
-                            })
-                            ->addColumn('references', function($row){
-                                return $row->payment_references;
-                            })
-                            ->addColumn('billings', function($row){
-                                return json_decode($row->payment_billing)->first_name.' '.json_decode($row->payment_billing)->last_name;
-                            })
-                            ->addColumn('fee_admin', function($row){
-                                return 'Rp. '.number_format($row->fee_admin,0,',','.');
-                            })
-                            ->addColumn('total', function($row){
-                                return 'Rp. '.number_format($row->amount,0,',','.');
-                            })
-                            ->addColumn('status', function($row){
-                                switch ($row->payment_status) {
-                                    case 'Unpaid':
-                                        return '<span class="badge badge-yellow">'.$row->payment_status.'</span>';
-                                        break;
-                                    case 'Paid':
-                                        return '<span class="badge badge-green">'.$row->payment_status.'</span>';
-                                        break;
-                                    case 'Expired':
-                                        return '<span class="badge badge-red">'.$row->payment_status.'</span>';
-                                        break;
-                                    case 'Failed':
-                                        return '<span class="badge badge-red">'.$row->payment_status.'</span>';
-                                        break;
-                                    case 'Canceled':
-                                        return '<span class="badge badge-red">'.$row->payment_status.'</span>';
-                                        break;
-                                    case 'Unknown':
-                                        return '<span class="badge badge-red">'.$row->payment_status.'</span>';
-                                        break;
 
-                                    default:
-                                        # code...
-                                        break;
-                                }
-                                // return $row->payment_status;
-                            })
-                            ->addColumn('action', function($row){
-                                $btn = '<div class="d-flex flex-wrap gap-2">';
-                                $btn .=     '<button type="button" class="btn btn-green btn-sm" onclick="detail(`'.$row->id.'`)">';
-                                $btn .=         '<i class="ri-eye-line me-1"></i> Detail';
-                                $btn .=     '</button>';
-                                $btn .= '</div>';
+            $search = mb_strtolower(trim((string) data_get($request->all(), 'search.value', $request->input('search', ''))));
+            $start = max(0, (int) $request->input('start', 0));
+            $length = max(1, min(100, (int) $request->input('length', 10)));
 
-                                return $btn;
-                            })
-                            ->rawColumns(['action','status'])
-                            ->make(true);
+            $mapped = collect($payments)->map(function ($row) {
+                $billing = is_array($row->payment_billing)
+                    ? $row->payment_billing
+                    : (json_decode((string) $row->payment_billing, true) ?? []);
+
+                $firstName = trim((string) data_get($billing, 'first_name', ''));
+                $lastName = trim((string) data_get($billing, 'last_name', ''));
+                $fullName = trim($firstName . ' ' . $lastName) ?: '-';
+
+                $tanggalPembayaran = empty($row->payment_date)
+                    ? '-'
+                    : Carbon::parse($row->payment_date)->format('d-m-Y H:i:s');
+
+                $status = (string) ($row->payment_status ?? 'Unknown');
+
+                return [
+                    'id' => $row->id,
+                    'tanggal_pembayaran' => $tanggalPembayaran,
+                    'references' => (string) ($row->payment_references ?? '-'),
+                    'billings' => $fullName,
+                    'fee_admin' => 'Rp. ' . number_format((float) ($row->fee_admin ?? 0), 0, ',', '.'),
+                    'total' => 'Rp. ' . number_format((float) ($row->amount ?? 0), 0, ',', '.'),
+                    'status' => $status,
+                ];
+            });
+
+            $recordsTotal = $mapped->count();
+
+            if ($search !== '') {
+                $mapped = $mapped->filter(function ($item) use ($search) {
+                    return str_contains(mb_strtolower($item['references']), $search)
+                        || str_contains(mb_strtolower($item['billings']), $search)
+                        || str_contains(mb_strtolower($item['status']), $search)
+                        || str_contains(mb_strtolower($item['tanggal_pembayaran']), $search);
+                })->values();
+            }
+
+            $recordsFiltered = $mapped->count();
+            $data = $mapped->slice($start, $length)->values();
+
+            return response()->json([
+                'data' => $data,
+                'recordsTotal' => $recordsTotal,
+                'recordsFiltered' => $recordsFiltered,
+            ]);
         }
 
         return view('admin.payments.index');

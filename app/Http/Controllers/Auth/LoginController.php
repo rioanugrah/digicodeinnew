@@ -39,6 +39,21 @@ class LoginController extends Controller
         $this->middleware('auth')->only('logout');
     }
 
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'email' => ['required', 'string', 'regex:/^[a-zA-Z0-9._%+-]+@gmail\.com$/', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:8'],
+        ],[
+            'email.required' => 'Email Wajib Diisi',
+            'email.regex' => 'Email hanya menggunakan @gmail.com',
+            'email.max' => 'Email maksimal 255 karakter',
+            'email.unique' => 'Email sudah terdaftar',
+            'password.required' => 'Password Wajib diisi',
+            'password.min' => 'Password minimal 8 karakter',
+        ]);
+    }
+
     protected function authenticated(Request $request, $user)
     {
         if (auth()->user()->hasRole('Administrator') == true) {
