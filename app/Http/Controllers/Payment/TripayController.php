@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Payment;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
+
+use App\Models\Mikrotik\PaymentMikrotik;
 
 use \Carbon\Carbon;
 
 class TripayController extends Controller
 {
     function __construct(
-        
+        PaymentMikrotik $paymentMikrotik
     ){
         if (env('TRIPAY_IS_PRODUCTION') == false) {
             $this->tripay_api_key = env('TRIPAY_API_KEY_SANDBOX');
@@ -24,6 +27,8 @@ class TripayController extends Controller
             $this->tripay_merchant = env('TRIPAY_MERCHANT_PRODUCTION');
             $this->tripay_url = env('TRIPAY_PRODUCTION');
         }
+
+        $this->paymentMikrotik = $paymentMikrotik;
     }
 
     public function getPayment()
@@ -184,52 +189,96 @@ class TripayController extends Controller
         $status = strtoupper((string) $data->status);
 
         if ($data->is_closed_payment === 1) {
-            $transaction = $this->transactions->where('transaction_code',$data->merchant_ref)
-                                            // ->where('status','Unpaid')
-                                            ->first();
-            if (!$transaction) {
-                return Response::json([
-                    'success' => false,
-                    'message' => 'No invoice found or already paid: ' . $invoiceId,
-                ]);
-            }
-            switch ($status) {
-                case 'PAID':
-                    $transaction->update([
-                        // 'transaction_reference' => $data->reference,
-                        'status' => 'Paid'
-                    ]);
-                    // $notifMail = $this->sendMail;
-                    // $notifMail->sendMail(
-                    //     $transaction->status,$transaction->transaction_code,$transaction->transaction_price,
-                    //     json_decode($transaction->transaction_order)->first_name.' '.json_decode($transaction->transaction_order)->last_name,
-                    //     json_decode($transaction->transaction_order)->email,json_decode($transaction->transaction_order)->phone,json_decode($transaction->transaction_order)->address,
-                    //     $transaction->transaction_qty,$transaction->transaction_reference,$transaction->verifikasi_tiket->kode_tiket
-                    // );
-                    break;
+            switch ('voucher.'.parse_url(env('APP_URL'), PHP_URL_HOST)) {
+                case 'voucher.'.parse_url(env('APP_URL'), PHP_URL_HOST):
+                    // return $data->reference;
+                    $transaction = $this->paymentMikrotik->where('payment_reference',$data->reference)
+                                                        ->first();
 
-                case 'EXPIRED':
-                    $transaction->update([
-                        // 'transaction_reference' => $data->reference,
-                        'status' => 'Expired'
-                    ]);
-                    break;
+                                                        // return $transaction;
 
-                case 'FAILED':
-                    $transaction->update([
-                        // 'transaction_reference' => $data->reference,
-                        'status' => 'Failed'
-                    ]);
-                    break;
+                    if (!$transaction) {
+                        return Response::json([
+                            'success' => false,
+                            'message' => 'No invoice found or already paid: ' . $invoiceId,
+                        ]);
+                    }
 
+                    switch ($status) {
+                        case 'PAID':
+                            // return $transaction;
+                            $transaction->update([
+                                'status' => 'paid'
+                            ]);
+                            break;
+                        case 'EXPIRED':
+                            $transaction->update([
+                                'status' => 'expired'
+                            ]);
+                            break;
+                        case 'FAILED':
+                            $transaction->update([
+                                'status' => 'failed'
+                            ]);
+                            break;
+                        default:
+                            return Response::json([
+                                'success' => false,
+                                'message' => 'Unrecognized payment status',
+                            ]);
+                            break;
+                    }
+                    break;
+                
                 default:
-                    return Response::json([
-                        'success' => false,
-                        'message' => 'Unrecognized payment status',
-                    ]);
+                    $transaction = $this->transactions->where('transaction_code',$data->merchant_ref)
+                                                    // ->where('status','Unpaid')
+                                                    ->first();
+                    if (!$transaction) {
+                        return Response::json([
+                            'success' => false,
+                            'message' => 'No invoice found or already paid: ' . $invoiceId,
+                        ]);
+                    }
+                    switch ($status) {
+                        case 'PAID':
+                            $transaction->update([
+                                // 'transaction_reference' => $data->reference,
+                                'status' => 'Paid'
+                            ]);
+                            // $notifMail = $this->sendMail;
+                            // $notifMail->sendMail(
+                            //     $transaction->status,$transaction->transaction_code,$transaction->transaction_price,
+                            //     json_decode($transaction->transaction_order)->first_name.' '.json_decode($transaction->transaction_order)->last_name,
+                            //     json_decode($transaction->transaction_order)->email,json_decode($transaction->transaction_order)->phone,json_decode($transaction->transaction_order)->address,
+                            //     $transaction->transaction_qty,$transaction->transaction_reference,$transaction->verifikasi_tiket->kode_tiket
+                            // );
+                            break;
+        
+                        case 'EXPIRED':
+                            $transaction->update([
+                                // 'transaction_reference' => $data->reference,
+                                'status' => 'Expired'
+                            ]);
+                            break;
+        
+                        case 'FAILED':
+                            $transaction->update([
+                                // 'transaction_reference' => $data->reference,
+                                'status' => 'Failed'
+                            ]);
+                            break;
+        
+                        default:
+                            return Response::json([
+                                'success' => false,
+                                'message' => 'Unrecognized payment status',
+                            ]);
+                    }
+        
+                    return Response::json(['success' => true]);
+                    break;
             }
-
-            return Response::json(['success' => true]);
         }
     }
 

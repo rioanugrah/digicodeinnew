@@ -22,4 +22,4 @@ Route::controller(App\Http\Controllers\Payment\MidtransController::class)->group
     Route::post('midtrans/callback', 'callback');
 });
 
-Route::post('tripay/callback', [App\Http\Controllers\Payment\TripayController::class, 'handle']);
+Route::post('callback', [App\Http\Controllers\Payment\TripayController::class, 'handle'])->name('api.tripay.callback');

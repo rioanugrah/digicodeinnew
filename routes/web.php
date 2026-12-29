@@ -25,28 +25,31 @@ Auth::routes(
     ]
 );
 
-Route::controller(App\Http\Controllers\FrontendController::class)->group(function () {
-    Route::prefix('/')->group(function(){
-        Route::get('/', 'index')->name('frontend.index');
-        Route::get('category/{slug}', 'category_product')->name('frontend.category_product');
-        Route::get('product/{slug}', 'product_detail')->name('frontend.product_detail');
-    });
-});
-
-Route::group(['middleware' => 'auth'], function () {
+Route::domain(parse_url(env('APP_URL'), PHP_URL_HOST))->group(function () {
     Route::controller(App\Http\Controllers\FrontendController::class)->group(function () {
-        Route::prefix('product')->group(function(){
-            Route::get('{slug}/order', 'order')->name('frontend.order')->middleware('verified');
-            Route::post('{slug}/checkout', 'checkout')->name('frontend.checkout')->middleware('verified');
+        Route::prefix('/')->group(function(){
+            Route::get('/', 'index')->name('frontend.index');
+            Route::get('category/{slug}', 'category_product')->name('frontend.category_product');
+            Route::get('product/{slug}', 'product_detail')->name('frontend.product_detail');
         });
     });
-
-    // Auth Administrator
-    Route::get('home', [App\Http\Controllers\HomeController::class, 'index'])->middleware('verified');
-
+    
+    Route::group(['middleware' => 'auth'], function () {
+        Route::controller(App\Http\Controllers\FrontendController::class)->group(function () {
+            Route::prefix('product')->group(function(){
+                Route::get('{slug}/order', 'order')->name('frontend.order')->middleware('verified');
+                Route::post('{slug}/checkout', 'checkout')->name('frontend.checkout')->middleware('verified');
+            });
+        });
+    
+        // Auth Administrator
+        Route::get('home', [App\Http\Controllers\HomeController::class, 'index'])->middleware('verified');
+    
+    });
+    
+    // Route::get('payment/test', [App\Http\Controllers\Payment\MidtransController::class, 'test_payment']);
+    Route::get('testing/wa', [App\Http\Controllers\TestingController::class, 'twilioWA']);
+    Route::get('testing/sms', [App\Http\Controllers\TestingController::class, 'twilioSms']);
+    // Route::get('testing/telegram', [App\Http\Controllers\TestingController::class, 'testingTelegram']);
 });
 
-// Route::get('payment/test', [App\Http\Controllers\Payment\MidtransController::class, 'test_payment']);
-Route::get('testing/wa', [App\Http\Controllers\TestingController::class, 'twilioWA']);
-Route::get('testing/sms', [App\Http\Controllers\TestingController::class, 'twilioSms']);
-// Route::get('testing/telegram', [App\Http\Controllers\TestingController::class, 'testingTelegram']);
