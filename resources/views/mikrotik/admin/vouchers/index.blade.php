@@ -105,6 +105,8 @@
                         <th class="px-4 py-3.5">Jenis</th>
                         <th class="px-4 py-3.5">Profil</th>
                         <th class="px-4 py-3.5">Status</th>
+                        <th class="px-4 py-3.5">Tanggal Buat</th>
+                        <th class="px-4 py-3.5">Tanggal Update</th>
                         <th class="px-5 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
@@ -147,6 +149,18 @@
                                 <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize ring-1 {{ $statusConfig['bg'] }}">
                                     <span class="h-1.5 w-1.5 rounded-full {{ $statusConfig['dot'] }}"></span>
                                     {{ $v->status }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3.5">
+                                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize">
+                                    <span class="h-1.5 w-1.5 rounded-full"></span>
+                                    {{ $v->created_at }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3.5">
+                                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize">
+                                    <span class="h-1.5 w-1.5 rounded-full"></span>
+                                    {{ $v->updated_at }}
                                 </span>
                             </td>
                             <td class="px-5 py-3.5 text-right">

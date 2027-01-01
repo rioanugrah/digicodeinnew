@@ -9,7 +9,7 @@ Auth::routes(
     ]
 );
 
-Route::domain('voucher.'.parse_url(env('APP_URL'), PHP_URL_HOST))->group(function () {
+Route::domain(env('APP_URL_SUBDOMAIN').parse_url(env('APP_URL'), PHP_URL_HOST))->group(function () {
     Route::controller(App\Http\Controllers\Mikrotik\DashboardController::class)->group(function () {
         Route::get('/', 'userIndex')->name('mikrotik.frontend.index');
         Route::get('paymentStatus', 'userPaymentStatus')->name('mikrotik.frontend.paymentStatus');
